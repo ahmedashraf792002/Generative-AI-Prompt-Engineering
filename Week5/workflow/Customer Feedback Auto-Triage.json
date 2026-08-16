@@ -1,0 +1,288 @@
+{
+  "name": "Customer Feedback Auto-Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            },
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU",
+          "mode": "list",
+          "cachedResultName": "نموذج بدون عنوان (الردود)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 383121615,
+          "mode": "list",
+          "cachedResultName": "ردود النموذج 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU/edit#gid=383121615"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "590f5e42-3123-4296-83ae-4f43bd6d9957",
+      "name": "New Feedback Row (Google Sheets Trigger)",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1616,
+        -496
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "XniPFMZzsCrSd1Bu",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = $json.text;\n\nif (!raw) {\n  throw new Error('AI response is empty.');\n}\n\nconst cleaned = raw\n  .replace(/```json/g, '')\n  .replace(/```/g, '')\n  .trim();\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (error) {\n  throw new Error('Failed to parse AI JSON: ' + cleaned);\n}\n\nreturn {\n  json: {\n    Summary: parsed.summary || '',\n    Category: parsed.category || '',\n    Urgency: parsed.urgency || ''\n  }\n};"
+      },
+      "id": "efbe33ac-4650-4e58-ab49-c26f3cdafe18",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1040,
+        -496
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU",
+          "mode": "list",
+          "cachedResultName": "نموذج بدون عنوان (الردود)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 383121615,
+          "mode": "list",
+          "cachedResultName": "ردود النموذج 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k3_1gFlZWA8hVlboaqTsSBjHtka6Tyswpd7DjeDYhKU/edit#gid=383121615"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Summary": "={{ $json.Summary }}",
+            "Category": "={{ $json.Category }}",
+            "Urgency": "={{ $json.Urgency }}",
+            "العمود 1": "={{ $('New Feedback Row (Google Sheets Trigger)').item.json['العمود 1'] }}"
+          },
+          "matchingColumns": [
+            "العمود 1"
+          ],
+          "schema": [
+            {
+              "id": "العمود 1",
+              "displayName": "العمود 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "  Feedback  ",
+              "displayName": "  Feedback  ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "df84b75d-d2fb-47b7-9929-01faaf43551d",
+      "name": "Write Results Back to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -816,
+        -496
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Gn91wpspBXqFTW5F",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1320,
+        -272
+      ],
+      "id": "af8723fb-f068-4ef3-bbf4-c071f545109c",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "fajqH0rRtYEoxlrD",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI customer feedback analysis assistant.\n\nAnalyze the following customer feedback:\n\n{{ $json['  Feedback  '] }}\n\n\nReturn ONLY valid JSON in this exact format:\n\n{\n  \"summary\": \"A concise summary of the feedback\",\n  \"category\": \"Positive|Negative|Feature Request|Bug Report|Complaint|Other\",\n  \"urgency\": \"High|Medium|Low\"\n}\n\nRules:\n- summary must be concise and clear.\n- category must be exactly one of the provided categories.\n- urgency must be exactly High, Medium, or Low.\n- Do not include markdown.\n- Do not include ```json.\n- Return JSON only.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1392,
+        -496
+      ],
+      "id": "3d20fcb4-8e96-4038-a40b-47430cf6a0b8",
+      "name": "Basic LLM Chain"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "New Feedback Row (Google Sheets Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Write Results Back to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "50ac0348-910b-456c-a94e-8cbb8b6a7e3e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1878c492fead03011f990529bb2482b004e5e9f9af73cf2d7c28f4ebd4936076"
+  },
+  "id": "qiWwioYXR6WE0XwiDWM0C",
+  "tags": []
+}
