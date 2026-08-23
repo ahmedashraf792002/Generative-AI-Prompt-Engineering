@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Ticket Triage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">TICKET TRIAGE</span>
+    </div>
+    <nav class="topnav">
+      <a href="/" class="topnav-link">Triage</a>
+      <a href="/dashboard" class="topnav-link active">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main class="dash-layout">
+
+  <h1 class="dash-title">Queue overview</h1>
+  <p class="dash-lede">Every ticket this app has triaged, aggregated. Refresh after triaging a new one.</p>
+
+  <div id="empty-state" class="empty-state" hidden>
+    <p>No tickets triaged yet. Go <a href="/">triage one</a> and come back.</p>
+  </div>
+
+  <div id="dash-content" hidden>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Tickets triaged</div>
+      </div>
+      <div class="stat-card grounded-card">
+        <div class="stat-value" id="stat-grounded">0</div>
+        <div class="stat-label">Grounded in policy</div>
+      </div>
+      <div class="stat-card escalated-card">
+        <div class="stat-value" id="stat-escalated">0</div>
+        <div class="stat-label">Escalated (no policy match)</div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h2 class="col-heading">By category</h2>
+        <div id="category-bars" class="bar-chart"></div>
+      </div>
+      <div class="chart-card">
+        <h2 class="col-heading">By urgency</h2>
+        <div id="urgency-bars" class="bar-chart"></div>
+      </div>
+    </div>
+
+    <div class="history-block">
+      <h2 class="col-heading">Recent tickets</h2>
+      <div id="history-table"></div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

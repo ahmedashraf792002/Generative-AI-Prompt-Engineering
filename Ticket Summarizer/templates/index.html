@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Triage — AI Support Ticket Summarizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">TICKET TRIAGE</span>
+    </div>
+    <span class="brand-sub">summarize &middot; categorize &middot; draft a grounded reply</span>
+    <nav class="topnav">
+      <a href="/" class="topnav-link active">Triage</a>
+      <a href="/dashboard" class="topnav-link">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="panel input-panel">
+    <h1 class="panel-title">Paste a ticket. Get triage in seconds.</h1>
+    <p class="panel-lede">Works on messy real tickets — long threads, greetings, signatures included. The AI extracts what matters and drafts a reply grounded in your actual policies, not guesses.</p>
+
+    <form id="triage-form">
+      <label class="field-label" for="ticket_text">Support ticket</label>
+      <textarea id="ticket_text" name="ticket_text" rows="16" placeholder="Paste the full ticket or email thread here..." required></textarea>
+
+      <button type="submit" id="submit-btn">
+        <span>Triage this ticket</span>
+        <span class="btn-sub">~15&ndash;30s</span>
+      </button>
+    </form>
+
+    <div id="error-box" class="error-box" hidden></div>
+  </section>
+
+  <section class="panel result-panel" id="result-panel" hidden>
+
+    <div class="loading" id="loading">
+      <div class="loading-track"><div class="loading-fill"></div></div>
+      <p id="loading-text">Extracting ticket details&hellip;</p>
+    </div>
+
+    <div id="result-content" hidden>
+
+      <!-- ticket stub -->
+      <div class="stub">
+        <div class="stub-main">
+          <div class="stub-id" id="stub-id">#TCK-0000</div>
+          <p class="stub-summary" id="stub-summary"></p>
+          <div class="stub-meta" id="stub-meta"></div>
+        </div>
+        <div class="stub-notch" aria-hidden="true"></div>
+        <div class="stub-badges">
+          <span class="badge category-badge" id="category-badge">CATEGORY</span>
+          <span class="badge urgency-badge" id="urgency-badge">URGENCY</span>
+        </div>
+      </div>
+
+      <div class="key-details-block">
+        <h2 class="col-heading">Key details extracted</h2>
+        <ul class="detail-list" id="key-details"></ul>
+      </div>
+
+      <!-- grounding banner -->
+      <div class="grounding-banner" id="grounding-banner"></div>
+
+      <div class="reply-block">
+        <div class="reply-head">
+          <h2 class="col-heading">Suggested reply</h2>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+        <textarea id="reply-text" rows="6" readonly></textarea>
+      </div>
+
+      <div class="sources-block" id="sources-block">
+        <h2 class="col-heading">Sourced from</h2>
+        <div class="sources-list" id="sources-list"></div>
+      </div>
+
+      <button id="reset-btn" class="reset-btn">Triage another ticket &rarr;</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Capstone project #2 &mdash; Generative AI &amp; Prompt Engineering, NeuroFive Solutions &middot; extraction + RAG retrieval + grounded reply, chained locally via Ollama
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
